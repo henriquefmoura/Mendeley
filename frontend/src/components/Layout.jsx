@@ -48,7 +48,7 @@ function NavLink({ href, current, children }) {
 
 function AuthStatus() {
   if (typeof window === 'undefined') return null;
-  const sessionId = typeof window !== 'undefined' ? localStorage.getItem('sessionId') : null;
+  const sessionId = localStorage.getItem('sessionId');
 
   const handleLogin = async () => {
     try {
