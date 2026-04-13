@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Paper {
+  id           String    @id @default(uuid())
+  mendeleyId   String    @unique @map("mendeley_id")
+  title        String
+  authors      Json      @default("[]")
+  abstract     String?
+  year         Int?
+  journal      String?
+  tags         Json      @default("[]")
+  pdfUrl       String?   @map("pdf_url")
+  pdfText      String?   @map("pdf_text")
+  processedAt  DateTime? @map("processed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  summary      Summary?
+  @@map("papers")
+}
+
+model Summary {
+  id              String   @id @default(uuid())
+  paperId         String   @unique @map("paper_id")
+  paper           Paper    @relation(fields: [paperId], references: [id])
+  researchProblem String?  @map("research_problem")
+  objective       String?
+  methodology     String?
+  dataUsed        String?  @map("data_used")
+  keyFindings     String?  @map("key_findings")
+  limitations     String?
+  contributions   String?
+  keywords        Json     @default("[]")
+  relevanceScore  Float?   @map("relevance_score")
+  summaryShort    String?  @map("summary_short")
+  summaryDetailed String?  @map("summary_detailed")
+  rawJson         Json?    @map("raw_json")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  @@map("summaries")
+}
