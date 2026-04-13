@@ -8,7 +8,7 @@ const router = express.Router();
  * Middleware to extract access token from session
  */
 function getAccessToken(req, tokenStore) {
-  const sessionId = req.headers['x-session-id'] || req.query.sessionId;
+  const sessionId = req.headers['x-session-id'];
   if (!sessionId) return null;
   const session = tokenStore.get(`session:${sessionId}`);
   if (!session || Date.now() > session.expiresAt) return null;

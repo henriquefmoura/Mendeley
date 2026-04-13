@@ -34,8 +34,8 @@ class PdfService {
     text = text.replace(/\[\d+(?:,\s*\d+)*\]/g, '');
     text = text.replace(/\([A-Z][a-zA-Z]+(?:\s+et\s+al\.?)?,\s+\d{4}\)/g, '');
 
-    // Normalize encoding artifacts
-    text = text.replace(/[^\x20-\x7E\n\r\t]/g, ' ');
+    // Remove known encoding artifacts (control chars and replacement chars) while preserving Unicode
+    text = text.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFD]/g, ' ');
 
     // Normalize whitespace
     text = text.replace(/[ \t]+/g, ' ');

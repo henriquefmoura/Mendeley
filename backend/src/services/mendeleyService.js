@@ -144,7 +144,8 @@ class MendeleyService {
         params: { document_id: documentId },
       });
       return response.data;
-    } catch {
+    } catch (error) {
+      console.warn(`Failed to fetch files for document ${documentId}: ${error.message}`);
       return [];
     }
   }

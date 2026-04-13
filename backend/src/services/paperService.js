@@ -121,17 +121,27 @@ class PaperService {
     if (year) where.year = parseInt(year, 10);
 
     if (topic) {
-      where.OR = [
-        { title: { contains: topic, mode: 'insensitive' } },
-        { abstract: { contains: topic, mode: 'insensitive' } },
+      where.AND = [
+        ...(where.AND || []),
+        {
+          OR: [
+            { title: { contains: topic, mode: 'insensitive' } },
+            { abstract: { contains: topic, mode: 'insensitive' } },
+          ],
+        },
       ];
     }
 
     if (search) {
-      where.OR = [
-        { title: { contains: search, mode: 'insensitive' } },
-        { abstract: { contains: search, mode: 'insensitive' } },
-        { journal: { contains: search, mode: 'insensitive' } },
+      where.AND = [
+        ...(where.AND || []),
+        {
+          OR: [
+            { title: { contains: search, mode: 'insensitive' } },
+            { abstract: { contains: search, mode: 'insensitive' } },
+            { journal: { contains: search, mode: 'insensitive' } },
+          ],
+        },
       ];
     }
 

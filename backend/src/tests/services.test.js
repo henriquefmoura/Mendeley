@@ -23,7 +23,8 @@ describe('PdfService', () => {
     const chunks = pdfService.chunkText(bigText, 1000);
     expect(chunks.length).toBeGreaterThan(1);
     chunks.forEach((chunk) => {
-      expect(chunk.length).toBeLessThanOrEqual(1050);
+      // Each chunk can be at most maxCharsPerChunk + 2 (paragraph separator overhead)
+      expect(chunk.length).toBeLessThanOrEqual(1002);
     });
   });
 
