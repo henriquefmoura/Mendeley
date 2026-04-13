@@ -24,7 +24,7 @@ class PdfService {
 
     let text = rawText;
 
-    // Remove references/bibliography section
+    // Remove references/bibliography section (supports English and Portuguese)
     text = text.replace(
       /\n\s*(references|bibliography|works cited|referências)\s*\n[\s\S]*$/i,
       ''
